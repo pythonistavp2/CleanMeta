@@ -4,7 +4,9 @@
  * Удаляются: содержимое meta.xml (generator, creator, initial-creator, даты,
  * editing-cycles/duration, keyword, title, description, subject, printed-by, template),
  * Thumbnails/thumbnail.png (+ запись в META-INF/manifest.xml), метаданные ZIP-контейнера.
- * `mimetype` всегда пишется первым и без сжатия. Остальные части — байт-в-байт.
+ * `mimetype` всегда пишется первым и без сжатия. Неизменённые части копируются
+ * байт-в-байт (сжатыми, как были); изменённые (meta.xml, META-INF/manifest.xml)
+ * перезаписываются без сжатия — файл может немного вырасти.
  * @module formats/odf
  */
 

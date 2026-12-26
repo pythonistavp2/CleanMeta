@@ -34,6 +34,8 @@ const GUID = {
   extendedContentDescription: '40a4d0d207e3d21197f000a0c95ea850',
   metadata: 'eacbf8c5af5b77488467aa8c44fa4cca',
   metadataLibrary: '941c23449894d149a1411d134e457054',
+  streamProperties: '9107dcb7b7a9cf118ee600c00c205365',
+  videoMedia: 'c0ef19bc4d5bcf11a8fd00805f5c442b',
 };
 
 /** Ключи дескрипторов (нижний регистр) → [kind, название, риск]. */
@@ -157,6 +159,28 @@ function parseHeader(bytes) {
   }
   if (p !== headerSize) throw new Error(BROKEN);
   return { headerSize, objects };
+}
+
+/**
+ * Есть ли в ASF-контейнере видео-поток (то есть это WMV, а не WMA).
+ * Проверяет Stream Properties Object в Header Object: тип потока Video Media.
+ * Повреждённый файл — `false` (пусть дальше решают scan/clean).
+ * @param {Uint8Array} bytes
+ * @returns {boolean}
+ */
+export function hasVideoStream(bytes) {
+  try {
+    if (!(bytes instanceof Uint8Array)) return false;
+    const { objects } = parseHeader(bytes);
+    for (const o of objects) {
+      if (o.guid === GUID.streamProperties && o.size >= 24 + 16 && readGuid(bytes, o.start + 24) === GUID.videoMedia) {
+        return true;
+      }
+    }
+  } catch {
+    /* повреждённый заголовок — не наше дело, пусть падает на scan/clean */
+  }
+  return false;
 }
 
 /**

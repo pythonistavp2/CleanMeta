@@ -7,6 +7,7 @@
 import { latin1Decode, matchesAt, u16le, u32le } from './util/bytes.js';
 import { readZip, readZipEntry, findEntry, looksLikeZip } from './util/zip.js';
 import { readId3v2Header } from './formats/id3.js';
+import { hasVideoStream as asfHasVideoStream } from './formats/asf.js';
 import { looksLikeSvg } from './formats/svg.js';
 
 /**
@@ -332,9 +333,11 @@ function detectInternal(b, ext) {
   if (matchesAt(b, 0, [0x52, 0x61, 0x72, 0x21, 0x1a, 0x07])) {
     return unsupportedAs('Архив RAR', 'Архивы RAR не поддерживаются: удалить метаданные без повреждения архива нельзя — файл не изменяется');
   }
-  // WMA (ASF): аудио поддерживается, видео WMV — нет
+  // WMA (ASF): аудио поддерживается, видео WMV — нет.
+  // WMV определяется по содержимому: наличие видео-потока в Stream Properties
+  // (расширение .wmv — лишь дополнительная подсказка).
   if (matchesAt(b, 0, [0x30, 0x26, 0xb2, 0x75, 0x8e, 0x66, 0xcf, 0x11])) {
-    if (ext === 'wmv') {
+    if (asfHasVideoStream(b) || ext === 'wmv') {
       return unsupportedAs('Видео WMV (ASF)', 'Видео WMV не поддерживается — файл не изменяется (аудио WMA поддерживается)');
     }
     return withOverrides(FORMAT_BY_ID.get('wma'));

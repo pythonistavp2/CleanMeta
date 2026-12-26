@@ -276,7 +276,7 @@
           <details class="faq-item">
             <summary>На чём сделано?</summary>
             <div class="faq-a">
-              <p>На чистом JavaScript, без сборщика и фреймворков. Для PDF используется pdf-lib, для ZIP и офисных документов — JSZip (обе библиотеки лежат в репозитории), остальные форматы разбираются собственным кодом. Исходники открыты на GitHub под лицензией MIT.</p>
+              <p>На чистом JavaScript, без сборщика и фреймворков. Все форматы — JPEG, PNG, WebP, GIF, TIFF, PDF, DOCX/XLSX/PPTX, ODT/ODS/ODP, SVG, ZIP, MP3, FLAC, OGG/OPUS, WAV, AIFF, WMA, APE, WavPack, MP4/MOV, MKV/WebM — разбираются собственным кодом CleanMeta и очищаются без перекодирования. Сторонняя библиотека JSZip используется только для сборки общего ZIP-архива при скачивании. Исходники открыты на GitHub под лицензией MIT.</p>
             </div>
           </details>
         </div>
@@ -304,7 +304,6 @@
   </footer>
 
   <script src="vendor/jszip.min.js"></script>
-  <script src="vendor/pdf-lib.min.js"></script>
   <script type="module" src="assets/js/app.js"></script>
 </body>
 </html>

@@ -36,7 +36,7 @@ const FALLBACK_FORMATS = [
   { id: 'png', label: 'PNG', ext: ['png'], support: 'full', note: 'Текстовые блоки tEXt, iTXt, zTXt, EXIF (eXIf) и время изменения (tIME). ICC сохраняется.' },
   { id: 'webp', label: 'WebP', ext: ['webp'], support: 'full', note: 'EXIF- и XMP-блоки. ICC сохраняется.' },
   { id: 'gif', label: 'GIF', ext: ['gif'], support: 'full', note: 'Комментарии и XMP-блоки.' },
-  { id: 'tiff', label: 'TIFF', ext: ['tif', 'tiff'], support: 'full', note: 'EXIF-теги (камера, дата, автор, описание) и GPS-данные. Пиксели не перекодируются.' },
+  { id: 'tiff', label: 'TIFF', ext: ['tif', 'tiff'], support: 'full', note: 'EXIF-теги (камера, дата, автор, описание), GPS-данные и геопривязка. Пиксели не перекодируются.' },
   { id: 'pdf', label: 'PDF', ext: ['pdf'], support: 'full', note: 'Автор, создатель, программа, заголовок, тема, ключевые слова, даты и XMP-метаданные. PDF, защищённые паролем, пропускаются.' },
   { id: 'ooxml', label: 'DOCX, XLSX, PPTX', ext: ['docx', 'xlsx', 'pptx', 'dotx', 'xltx', 'potx'], support: 'full', note: 'Автор, последний редактор, организация, заголовок и свойства, авторы правок и комментариев, даты создания файлов.' },
   { id: 'odf', label: 'ODT, ODS, ODP', ext: ['odt', 'ods', 'odp'], support: 'full', note: 'Создатель, даты, заголовок, описание, ключевые слова, число правок и миниатюра.' },
@@ -44,13 +44,15 @@ const FALLBACK_FORMATS = [
   { id: 'zip', label: 'ZIP', ext: ['zip'], support: 'full', note: 'Комментарии архива и записей, лишние поля, даты изменения файлов.' },
   { id: 'mp3', label: 'MP3', ext: ['mp3'], support: 'full', note: 'ID3v2 и ID3v1, APE-теги, Lyrics3 — название, исполнитель, обложка, комментарии.' },
   { id: 'flac', label: 'FLAC', ext: ['flac'], support: 'full', note: 'Vorbis-комментарии, обложка (PICTURE), служебные блоки APPLICATION.' },
-  { id: 'ogg', label: 'OGG, OPUS', ext: ['ogg', 'oga', 'opus'], support: 'full', note: 'Vorbis-комментарии: теги, исполнитель, обложка.' },
+  { id: 'ogg', label: 'OGG, OPUS', ext: ['ogg', 'oga', 'opus'], support: 'full', note: 'Vorbis-комментарии: теги, исполнитель, обложка. Аудиоданные не перепаковываются.' },
   { id: 'mp4', label: 'MP4, MOV, M4A, 3GP', ext: ['mp4', 'm4v', 'mov', '3gp', 'm4a'], support: 'full', note: 'Теги, название, создатель, GPS-координаты, XMP-блоки, даты создания.' },
-  { id: 'wav', label: 'WAV', ext: ['wav'], support: 'full', note: 'Чанки с ID3-тегами и служебные метаданные LIST/INFO.' },
-  { id: 'aiff', label: 'AIFF', ext: ['aiff', 'aif'], support: 'full', note: 'Чанк с ID3-тегами.' },
-  { id: 'mkv', label: 'MKV, WebM', ext: ['mkv', 'webm'], support: 'full', note: 'Теги, название, программы записи, дата создания.' },
+  { id: 'wav', label: 'WAV', ext: ['wav'], support: 'full', note: 'Чанки с ID3-тегами, BWF-метаданные (bext), iXML и служебные метаданные LIST/INFO.' },
+  { id: 'aiff', label: 'AIFF', ext: ['aiff', 'aif'], support: 'full', note: 'Чанк с ID3-тегами, NAME, AUTH, ANNO, COMT и (c).' },
+  { id: 'wma', label: 'WMA (ASF)', ext: ['wma', 'asf'], support: 'full', note: 'Автор, исполнитель, название, альбом, жанр, год, комментарий, обложка, программа кодирования и дата создания.' },
+  { id: 'ape', label: 'APE, WavPack', ext: ['ape', 'wv'], support: 'full', note: 'APE-теги (Monkey\'s Audio и WavPack): название, исполнитель, альбом, обложка; ID3-теги по краям файла. Звук не перекодируется.' },
+  { id: 'mkv', label: 'MKV, WebM', ext: ['mkv', 'webm', 'mka'], support: 'full', note: 'Теги, название, программы записи, дата создания.' },
   { id: 'generic', label: 'Неизвестные форматы', ext: [], support: 'partial', note: 'Эвристика: встроенные XMP-пакеты, EXIF-блоки и ID3-теги затираются на месте, размер файла не меняется. Отключается в настройках.' },
-  { id: 'unsupported', label: '7z, RAR, HEIC, AVIF, WMA, PSD и другие', ext: ['7z', 'rar', 'heic', 'heif', 'avif', 'wma', 'psd'], support: 'none', note: 'Не поддерживаются и не изменяются: чтобы не повредить файл, мы его не трогаем.' },
+  { id: 'unsupported', label: '7z, RAR, HEIC, AVIF, WMV, PSD и другие', ext: ['7z', 'rar', 'heic', 'heif', 'avif', 'wmv', 'psd'], support: 'none', note: 'Не поддерживаются и не изменяются: чтобы не повредить файл, мы его не трогаем.' },
   { id: 'text', label: 'Текстовые файлы', ext: ['txt', 'md', 'json', 'csv', 'html'], support: 'none', note: 'В текстовых файлах метаданных нет — файл не изменяется.' },
 ];
 
@@ -521,6 +523,9 @@ async function scanItem(item) {
       item.status = 'unsupported';
       item.message = (Array.isArray(report.notes) && report.notes[0])
         || 'Этот формат не поддерживается — файл не будет изменён.';
+    } else if (isProtectedReport(report)) {
+      // Например, PDF с паролем: метаданные не читаются, честно показываем это сразу.
+      item.status = 'protected';
     } else {
       item.status = 'scanned';
     }
@@ -695,7 +700,7 @@ function zipName() {
 function nothingToDownloadMessage(items) {
   const statuses = items.map((i) => i.status);
   const hasNoop = statuses.includes('clean_noop');
-  const hasUnsupported = statuses.some((s) => s === 'unsupported' || s === 'skipped');
+  const hasUnsupported = statuses.some((s) => s === 'unsupported' || s === 'skipped' || s === 'protected');
   const hasError = statuses.some((s) => s === 'error' || s === 'scan_error');
   if (hasNoop && !hasUnsupported && !hasError) {
     return 'Скачивать нечего: метаданных в файлах не найдено, файлы не изменялись.';
@@ -836,11 +841,22 @@ async function actionDownloadItem(item) {
 /*  Отрисовка: статусы и карточки файлов                              */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Отчёт о файле, который не читается без пароля (например, зашифрованный PDF):
+ * ядро кладёт пояснение в notes, а полей не показывает.
+ */
+function isProtectedReport(report) {
+  return Boolean(report && !report.error && Array.isArray(report.notes)
+    && report.notes.some((n) => /парол/i.test(String(n))));
+}
+
 function statusLabel(item) {
   switch (item.status) {
     case 'pending': return 'В очереди';
     case 'scanning': return 'Проверяем…';
+    case 'protected': return 'Защищён паролем';
     case 'scanned': {
+      if (isProtectedReport(item.report)) return 'Защищён паролем';
       const n = item.report && Array.isArray(item.report.fields) ? item.report.fields.length : 0;
       return n > 0 ? `Найдено полей: ${n}` : 'Чисто';
     }
@@ -858,6 +874,7 @@ function statusTone(item) {
       return n > 0 ? 'info' : 'ok';
     }
     case 'cleaned': return 'ok';
+    case 'protected':
     case 'partial':
     case 'skipped': return 'warn';
     case 'clean_noop':
@@ -897,6 +914,7 @@ function fieldsMetaText(item) {
   const report = item.report;
   if (!report || report.error) return '';
   if (report.support === 'none') return 'формат не поддерживается';
+  if (item.status === 'protected' || isProtectedReport(report)) return 'защищён паролем — пропуск';
   const n = Array.isArray(report.fields) ? report.fields.length : 0;
   return n > 0 ? `найдено полей: ${n}` : 'полей не найдено';
 }
@@ -1127,6 +1145,7 @@ function updateSummary() {
       case 'partial': counts.partial += 1; break;
       case 'clean_noop': counts.noop += 1; break;
       case 'unsupported': counts.unsupported += 1; break;
+      case 'protected':
       case 'skipped': counts.skipped += 1; break;
       case 'error':
       case 'scan_error': counts.errors += 1; break;
