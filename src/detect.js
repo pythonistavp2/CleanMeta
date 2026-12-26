@@ -99,7 +99,7 @@ export const FORMATS = [
   },
   {
     id: 'unsupported', label: '7z, RAR, HEIC, AVIF, WMV, PSD и другие', family: 'unsupported', support: 'none',
-    handler: null, ext: ['7z', 'rar', 'heic', 'heif', 'avif', 'wmv', 'psd'],
+    handler: null, ext: ['7z', 'rar', 'heic', 'heif', 'avif', 'wmv', 'psd', 'nef', 'dng', 'arw', 'orf', 'rw2', 'pef'],
     note: 'Не поддерживаются и не изменяются: чтобы не повредить файл, мы его не трогаем.',
   },
   {
@@ -122,6 +122,11 @@ const TEXT_EXTS = new Set([
 /** Бренды ftyp, которые не поддерживаются. */
 const HEIC_BRANDS = new Set(['heic', 'heix', 'hevc', 'hevx', 'heim', 'heis', 'hevm', 'hevs', 'mif1', 'mif2', 'msf1']);
 const AVIF_BRANDS = new Set(['avif', 'avis']);
+
+/** Расширения RAW-фото на основе TIFF: не поддерживаются, файл не изменяется. */
+const RAW_EXTS = new Set([
+  'nef', 'nrw', 'dng', 'arw', 'srf', 'sr2', 'orf', 'rw2', 'pef', 'srw', 'mef', 'raw', '3fr', 'erf', 'kdc', 'mrw',
+]);
 
 /**
  * Расширение имени файла в нижнем регистре (без точки).
@@ -255,6 +260,11 @@ function detectInternal(b, ext) {
   if (matchesAt(b, 0, [0x49, 0x49, 0x2a, 0x00]) || matchesAt(b, 0, [0x4d, 0x4d, 0x00, 0x2a])) {
     if (b.length >= 10 && latin1Decode(b, 8, 10) === 'CR') {
       return unsupportedAs('Canon RAW (CR2)', 'RAW-файлы Canon (CR2) не поддерживаются — файл не изменяется');
+    }
+    // RAW-фото других камер (NEF, DNG, ARW, ORF, RW2, PEF…) тоже основаны на TIFF,
+    // но пересборка IFD может повредить RAW-данные — такие файлы не трогаем.
+    if (RAW_EXTS.has(ext)) {
+      return unsupportedAs('RAW-фото (NEF, DNG, ARW и другие)', 'RAW-файлы не поддерживаются — файл не изменяется');
     }
     return withOverrides(FORMAT_BY_ID.get('tiff'));
   }

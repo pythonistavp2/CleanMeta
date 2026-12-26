@@ -52,7 +52,7 @@ const FALLBACK_FORMATS = [
   { id: 'ape', label: 'APE, WavPack', ext: ['ape', 'wv'], support: 'full', note: 'APE-теги (Monkey\'s Audio и WavPack): название, исполнитель, альбом, обложка; ID3-теги по краям файла. Звук не перекодируется.' },
   { id: 'mkv', label: 'MKV, WebM', ext: ['mkv', 'webm', 'mka'], support: 'full', note: 'Теги, название, программы записи, дата создания.' },
   { id: 'generic', label: 'Неизвестные форматы', ext: [], support: 'partial', note: 'Эвристика: встроенные XMP-пакеты, EXIF-блоки и ID3-теги затираются на месте, размер файла не меняется. Отключается в настройках.' },
-  { id: 'unsupported', label: '7z, RAR, HEIC, AVIF, WMV, PSD и другие', ext: ['7z', 'rar', 'heic', 'heif', 'avif', 'wmv', 'psd'], support: 'none', note: 'Не поддерживаются и не изменяются: чтобы не повредить файл, мы его не трогаем.' },
+  { id: 'unsupported', label: '7z, RAR, HEIC, AVIF, WMV, PSD и другие', ext: ['7z', 'rar', 'heic', 'heif', 'avif', 'wmv', 'psd', 'nef', 'dng', 'arw', 'orf', 'rw2', 'pef'], support: 'none', note: 'Не поддерживаются и не изменяются: чтобы не повредить файл, мы его не трогаем.' },
   { id: 'text', label: 'Текстовые файлы', ext: ['txt', 'md', 'json', 'csv', 'html'], support: 'none', note: 'В текстовых файлах метаданных нет — файл не изменяется.' },
 ];
 
