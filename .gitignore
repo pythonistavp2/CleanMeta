@@ -13,3 +13,12 @@ tests/fixtures/__pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Секреты и ключи (на всякий случай — в проекте их нет и не должно быть)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
