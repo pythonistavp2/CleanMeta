@@ -1,0 +1,15 @@
+# Зависимости и кэши
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Временные результаты тестов и проверок
+tests/.tmp/
+tests/fixtures/__pycache__/
+
+# Системный мусор
+.DS_Store
+Thumbs.db
+desktop.ini

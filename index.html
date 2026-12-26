@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CleanMeta — удалить метаданные из фото и файлов онлайн</title>
+  <meta name="description" content="Удалите метаданные из фото, PDF, документов Office, аудио и видео прямо в браузере: GPS-координаты, автор, дата съёмки и теги. Файлы никуда не загружаются — всё локально и бесплатно.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b1016">
+  <link rel="canonical" href="https://pythonistavp2.github.io/CleanMeta/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CleanMeta">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="CleanMeta — удалить метаданные из фото и файлов онлайн">
+  <meta property="og:description" content="Очистка метаданных (EXIF, GPS, автор, теги) прямо в браузере. Файлы не загружаются на сервер: всё происходит на вашем устройстве. Бесплатно, без регистрации.">
+  <meta property="og:url" content="https://pythonistavp2.github.io/CleanMeta/">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Перейти к очистке файлов</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="CleanMeta — в начало страницы">
+        <svg class="brand-logo" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="brand-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#5eead4"/>
+              <stop offset="1" stop-color="#14b8a6"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="15" fill="#101a24"/>
+          <path d="M32 7.5l19.5 6.8V28c0 12.2-7.9 22.9-19.5 27.4C20.4 50.9 12.5 40.2 12.5 28V14.3z" fill="url(#brand-grad)"/>
+          <path d="M22.5 32.5l6.6 6.6 12.6-13.7" fill="none" stroke="#04211d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-name">CleanMeta</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="#features">Возможности</a>
+        <a href="#formats">Форматы</a>
+        <a href="#how">Как это работает</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <a class="header-github" href="https://github.com/pythonistavp2/CleanMeta" target="_blank" rel="noopener noreferrer" aria-label="Исходный код CleanMeta на GitHub">
+        <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+        </svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <p class="hero-badge">100% локально · без регистрации · бесплатно</p>
+        <h1 id="hero-title">Очистите метаданные из любого файла — <span class="hero-accent">прямо в браузере</span></h1>
+        <p class="hero-sub">Файлы не загружаются на сервер: всё происходит на вашем устройстве. CleanMeta покажет, что скрыто внутри фото, документов, аудио и видео, и сохранит чистые копии.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#app">Очистить файлы</a>
+          <a class="btn btn-secondary btn-lg" href="#formats">Поддерживаемые форматы</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="app-section" id="app" aria-labelledby="app-title">
+      <div class="container">
+        <div class="app-card" id="app-card">
+          <h2 id="app-title" class="sr-only">Очистка метаданных файлов</h2>
+
+          <p class="alert" id="core-warning" role="alert" hidden>Не удалось загрузить модуль обработки файлов. Обновите страницу; если не поможет — откройте сайт через локальный сервер или на GitHub Pages (по адресу file:// модули не загружаются).</p>
+
+          <div class="dropzone" id="dropzone">
+            <input type="file" id="file-input" multiple hidden>
+            <svg class="dropzone-icon" width="46" height="46" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 15.5V4m0 0L7 9m5-5l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4 14.5v3.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <p class="dropzone-title">Перетащите файлы сюда</p>
+            <p class="dropzone-hint">Можно сразу несколько. Или вставьте из буфера: Ctrl+V</p>
+            <button type="button" class="btn btn-primary" id="pick-btn">Выбрать файлы</button>
+          </div>
+
+          <div class="options" role="group" aria-label="Настройки очистки">
+            <label class="switch">
+              <input type="checkbox" class="switch-input" id="opt-keep-icc" checked>
+              <span class="switch-track" aria-hidden="true"></span>
+              <span class="switch-text">
+                <span class="switch-title">Сохранять цветовой профиль (ICC)</span>
+                <span class="switch-desc">Фото останется с теми же оттенками цветов</span>
+              </span>
+            </label>
+            <label class="switch">
+              <input type="checkbox" class="switch-input" id="opt-scrub-unknown" checked>
+              <span class="switch-track" aria-hidden="true"></span>
+              <span class="switch-text">
+                <span class="switch-title">Зачищать метаданные в неизвестных форматах (эвристика)</span>
+                <span class="switch-desc">Ищет XMP, EXIF и ID3 там, где формат не распознан, — на месте и без изменения размера</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="toolbar" role="group" aria-label="Действия с файлами">
+            <button type="button" class="btn btn-secondary" id="btn-scan" disabled>Проверить</button>
+            <button type="button" class="btn btn-primary" id="btn-clean-download" disabled>Очистить и скачать</button>
+            <button type="button" class="btn btn-secondary" id="btn-clean-all" disabled>Очистить все</button>
+            <button type="button" class="btn btn-secondary" id="btn-zip" disabled>Скачать всё ZIP</button>
+            <button type="button" class="btn btn-ghost" id="btn-clear" disabled>Очистить список</button>
+          </div>
+
+          <div class="progress" id="progress" hidden>
+            <div class="progress-head">
+              <span id="progress-label">Обработка…</span>
+              <span id="progress-count"></span>
+            </div>
+            <div class="progress-track" id="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="progress-label">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+
+          <p class="notice" id="notice" role="status" aria-live="polite" hidden></p>
+          <p class="summary" id="summary" role="status" aria-live="polite" hidden></p>
+
+          <div class="empty-state" id="empty-state">
+            <p>Пока пусто. Добавьте файлы — и здесь появится список с найденными метаданными.</p>
+          </div>
+
+          <ul class="file-list" id="file-list" aria-label="Добавленные файлы" hidden></ul>
+
+          <p class="privacy-note">Обработка идёт только на вашем устройстве. Мы не отправляем файлы в сеть.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="features-title">Что мы удаляем</h2>
+          <p>CleanMeta показывает найденные метаданные до очистки и удаляет их, не перекодируя файл: качество фото, звука и видео остаётся прежним, а оригинал не меняется.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">📷</span>
+            <h3>Фото: JPEG, PNG, WebP, GIF, TIFF</h3>
+            <p>GPS-координаты и модель камеры, дата съёмки, автор и копирайт, программа обработки, XMP- и IPTC-поля, комментарии.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">📝</span>
+            <h3>Документы Office: DOCX, XLSX, PPTX</h3>
+            <p>Автор и последний редактор, организация, заголовок и свойства документа, имена авторов правок и комментариев.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">📄</span>
+            <h3>PDF</h3>
+            <p>ФИО автора, создатель, программа, заголовок, тема, ключевые слова, даты создания и изменения, XMP-метаданные.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">🎧</span>
+            <h3>Аудио: MP3, FLAC, OGG, WAV, AIFF</h3>
+            <p>ID3-теги и Vorbis-комментарии, обложки, название и жанр, программа кодирования, комментарии.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">🎬</span>
+            <h3>Видео: MP4, MOV, MKV, WebM</h3>
+            <p>Теги, название и создатель, GPS-координаты, программа записи, даты создания, XMP-блоки.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">📊</span>
+            <h3>OpenDocument: ODT, ODS, ODP</h3>
+            <p>Создатель и тот, кто менял файл, даты, заголовок, описание, ключевые слова, число правок и миниатюра.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">✒️</span>
+            <h3>SVG</h3>
+            <p>Блок <code>&lt;metadata&gt;</code>, XML-комментарии, атрибуты и следы редакторов Inkscape и Sodipodi.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">🗜️</span>
+            <h3>ZIP-архивы</h3>
+            <p>Комментарии архива и записей, лишние поля, даты изменения файлов. Содержимое записей не меняется.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="formats" aria-labelledby="formats-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="formats-title">Поддерживаемые форматы</h2>
+          <p>Формат определяется по содержимому файла, а не только по расширению. «Полная» поддержка — метаданные удаляются с сохранением содержимого; «частичная» — эвристика для неизвестных форматов; «не поддерживается» — файл не изменяется.</p>
+        </div>
+        <div class="formats-grid" id="formats-grid">
+          <p class="formats-loading">Загружаем список форматов…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="how-title">Как это работает</h2>
+          <p>Три шага — и файл без лишних сведений.</p>
+        </div>
+        <ol class="steps">
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Добавьте файлы</h3>
+            <p>Перетащите их в окно или выберите на диске. Файлы сразу проверяются — вы видите, какие метаданные в них есть.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Посмотрите, что внутри</h3>
+            <p>Поля подсвечены по уровню риска: красный — геолокация и личные данные, жёлтый — средний риск, серый — технические сведения.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Скачайте чистые копии</h3>
+            <p>Оригиналы не меняются. Очищенный файл сохраняется как <code>имя_clean.ext</code>; несколько файлов можно забрать одним ZIP-архивом.</p>
+          </li>
+        </ol>
+        <div class="privacy-card">
+          <span class="privacy-icon" aria-hidden="true">🛡️</span>
+          <div>
+            <h3>Приватность по умолчанию</h3>
+            <p>CleanMeta — статическая страница: в ней нет аналитики, трекеров и внешних запросов. После загрузки страницы интернет можно отключить — проверка и очистка продолжат работать.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="faq-title">Частые вопросы</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Что такое метаданные файла?</summary>
+            <div class="faq-a">
+              <p>Это служебные сведения, которые программы записывают внутрь файла: у фото — модель камеры, дата и GPS-координаты съёмки; у документов — автор, организация и правки; у аудио — теги и обложка. На экране их обычно не видно, но файл хранит их и передаёт вместе с собой.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Файлы точно не уходят на сервер?</summary>
+            <div class="faq-a">
+              <p>Да. У CleanMeta нет сервера: это статическая страница, вся обработка идёт в вашем браузере. В коде нет сетевых запросов, аналитики и трекеров — можно открыть вкладку «Сеть» в инструментах разработчика и убедиться.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Почему 7z, RAR и HEIC не поддерживаются?</summary>
+            <div class="faq-a">
+              <p>Эти форматы устроены сложнее и легко повреждаются при неаккуратной перезаписи. Мы не хотим отдавать файл, который потом не откроется, поэтому честно показываем «не поддерживается» и не трогаем такой файл.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>А что с EXIF в HEIC?</summary>
+            <div class="faq-a">
+              <p>В HEIC-фото с iPhone метаданные, включая GPS-координаты, обычно тоже есть, но текущая версия CleanMeta формат HEIC не поддерживает и не изменяет его. Чтобы убрать EXIF из такого снимка, сначала пересохраните его в JPEG, а затем очистите в CleanMeta.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Можно ли вернуть метаданные после очистки?</summary>
+            <div class="faq-a">
+              <p>Нет. Очистка необратима: оригинал на диске не меняется, но в очищенную копию метаданные вернуть нельзя. Если оригинал ещё нужен — сохраните его.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Работает ли CleanMeta без интернета?</summary>
+            <div class="faq-a">
+              <p>Да. Достаточно один раз открыть страницу — все файлы сайта загружаются сразу, а проверка и очистка происходят на устройстве, поэтому дальше сайт работает офлайн.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>На чём сделано?</summary>
+            <div class="faq-a">
+              <p>На чистом JavaScript, без сборщика и фреймворков. Для PDF используется pdf-lib, для ZIP и офисных документов — JSZip (обе библиотеки лежат в репозитории), остальные форматы разбираются собственным кодом. Исходники открыты на GitHub под лицензией MIT.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <noscript>
+      <div class="container">
+        <p class="alert">Для работы CleanMeta нужен JavaScript: очистка выполняется прямо в вашем браузере.</p>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 pythonistavp2 · лицензия MIT</p>
+      <nav class="footer-links" aria-label="Ссылки в подвале">
+        <a href="https://github.com/pythonistavp2/CleanMeta" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://t.me/tgsk56" target="_blank" rel="noopener noreferrer">Telegram @tgsk56</a>
+        <span aria-hidden="true">·</span>
+        <span>версия 1.0.0</span>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="vendor/jszip.min.js"></script>
+  <script src="vendor/pdf-lib.min.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
